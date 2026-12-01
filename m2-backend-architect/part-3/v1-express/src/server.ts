@@ -1,4 +1,5 @@
 import express, { type Application, type Request, type Response } from 'express';
+import { Pool } from 'pg';
 import { rmSync } from 'fs';
 const app: Application = express()
 const port = 5000
@@ -7,6 +8,10 @@ app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
 
+const pool = new Pool({
+    connectionString: "postgresql://neondb_owner:npg_Fkno8xYu1sKD@ep-divine-waterfall-bi3ilt9d.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+})
+
 app.get("/", (req: Request, res: Response) => {
     // console.log(req);
     // res.send("This is root route");
@@ -14,11 +19,19 @@ app.get("/", (req: Request, res: Response) => {
         success: true,
         message: "This is root route",
         author: "PH"
-    })
+    });
 });
 
 app.post("/", async (req: Request, res: Response) => {
-    console.log(req.body);
+    // console.log(req.body);
+    const { name, age, password } = req.body
+    // console.log(password);
+
+    res.status(200).json({
+        success: true,
+        message: "This is a test api",
+        data: { name, age },
+    });
 
 })
 
