@@ -1,16 +1,21 @@
-import express, { type Application, type Request, type Response } from 'express';
+import express, {
+    type Application,
+    type Request,
+    type Response
+} from 'express';
+
 import { Pool } from 'pg';
-import { rmSync } from 'fs';
+import config from './config';
+
 const app: Application = express()
-const port = 5000
 
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
 
 const pool = new Pool({
-    connectionString: "postgresql://neondb_owner:npg_Fkno8xYu1sKD@ep-divine-waterfall-bi3ilt9d.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require"
-})
+    connectionString: config.connection_string,
+});
 // console.log(pool);
 
 const initDB = async () => {
@@ -186,6 +191,6 @@ app.delete("/api/v1/users/:id", async (req: Request, res: Response) => {
     }
 });
 
-app.listen(port, () => {
-    console.log(`The express server is running on the ${port}`);
+app.listen(config.port, () => {
+    console.log(`The express server is running on port ${config.port}`);
 });
